@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoWash Cuu — Tabla de Precios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:    #0D1B2E;
+    --blue:    #1A3A5C;
+    --mid:     #2563EB;
+    --cyan:    #38BDF8;
+    --cyan-lt: #E0F7FF;
+    --white:   #FFFFFF;
+    --gray-lt: #F1F5F9;
+    --gray-md: #94A3B8;
+    --gray-dk: #475569;
+    --text:    #1E293B;
+    --green:   #16A34A;
+    --green-lt:#DCFCE7;
+    --amber:   #D97706;
+    --amber-lt:#FEF3C7;
+    --orange:  #EA580C;
+    --purple:  #7C3AED;
+    --purple-lt:#EDE9FE;
+    --radius:  10px;
+    --shadow:  0 2px 12px rgba(13,27,46,.10);
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    padding: 36px 24px 28px;
+    text-align: center;
+    position: relative;
+  }
+  header::after {
+    content: '';
+    display: block;
+    width: 48px;
+    height: 3px;
+    background: var(--mid);
+    border-radius: 99px;
+    margin: 18px auto 0;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(37,99,235,.18);
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 99px;
+    margin-bottom: 14px;
+    border: 1px solid rgba(56,189,248,.25);
+  }
+  header h1 {
+    font-size: clamp(24px, 5vw, 36px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.15;
+  }
+  header h1 span { color: var(--cyan); }
+  header p {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--gray-md);
+  }
+
+  /* ── MAIN CONTENT AREA ── */
+  main {
+    background: var(--gray-lt);
+    border-radius: 24px 24px 0 0;
+    padding: 32px 20px 48px;
+    min-height: calc(100vh - 200px);
+  }
+
+  /* ── VEHICLE TABS ── */
+  .tabs-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    color: var(--gray-md);
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+  .tab {
+    padding: 9px 20px;
+    border-radius: 99px;
+    border: 1.5px solid #CBD5E1;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    background: var(--white);
+    color: var(--gray-dk);
+    font-family: 'Poppins', sans-serif;
+    transition: all .15s;
+  }
+  .tab.active {
+    background: var(--navy);
+    color: var(--cyan);
+    border-color: var(--navy);
+  }
+  .tab:hover:not(.active) {
+    border-color: var(--mid);
+    color: var(--mid);
+  }
+
+  /* ── CARDS GRID ── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .card {
+    background: var(--white);
+    border: 1.5px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform .15s, box-shadow .15s;
+    position: relative;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+  }
+  .card.featured {
+    border-color: var(--mid);
+    border-width: 2px;
+  }
+  .pop-badge {
+    display: inline-block;
+    background: #EFF6FF;
+    color: var(--mid);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 12px;
+    border-radius: 99px;
+    margin-bottom: 2px;
+    width: fit-content;
+    border: 1px solid #BFDBFE;
+  }
+  .card-icon {
+    font-size: 28px;
+    line-height: 1;
+  }
+  .card-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .card-duration {
+    font-size: 11px;
+    color: var(--gray-md);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .card-duration svg { width: 12px; height: 12px; flex-shrink: 0; }
+  .card-price {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--mid);
+    line-height: 1;
+  }
+  .card-price sub {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--gray-md);
+    vertical-align: baseline;
+    margin-left: 2px;
+  }
+  .divider { border: none; border-top: 1px solid #F1F5F9; }
+  .includes {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+  }
+  .includes li {
+    font-size: 12px;
+    color: var(--gray-dk);
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    line-height: 1.45;
+  }
+  .includes li::before {
+    content: '✓';
+    color: var(--green);
+    font-weight: 700;
+    font-size: 11px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .cta-btn {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border-radius: 99px;
+    border: none;
+    background: var(--navy);
+    color: var(--cyan);
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: background .15s;
+    margin-top: 4px;
+  }
+  .cta-btn:hover { background: var(--blue); }
+  .card.featured .cta-btn {
+    background: var(--mid);
+    color: var(--white);
+  }
+  .card.featured .cta-btn:hover { background: #1D4ED8; }
+
+  /* ── NOTE STRIP ── */
+  .note-strip {
+    background: var(--green-lt);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--green);
+    font-weight: 500;
+    margin-bottom: 24px;
+    border: 1px solid #BBF7D0;
+  }
+  .note-strip svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  /* ── SECTION HEADERS ── */
+  .section-hdr {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: .02em;
+  }
+  .section-hdr svg { width: 16px; height: 16px; color: var(--gray-md); }
+
+  /* ── EXTRAS TABLE ── */
+  .table-card {
+    background: var(--white);
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .trow {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid #F1F5F9;
+  }
+  .trow:last-child { border-bottom: none; }
+  .trow-name { font-size: 13px; color: var(--text); }
+  .trow-note { font-size: 11px; color: var(--gray-md); text-align: right; }
+  .trow-price { font-size: 13px; font-weight: 600; color: var(--orange); white-space: nowrap; }
+
+  /* ── DISCOUNTS ── */
+  .disc-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid #F1F5F9;
+  }
+  .disc-row:last-child { border-bottom: none; }
+  .disc-name { font-size: 13px; color: var(--text); }
+  .disc-badge {
+    background: var(--green-lt);
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 99px;
+    white-space: nowrap;
+    border: 1px solid #BBF7D0;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    padding: 28px 24px;
+    text-align: center;
+  }
+  .footer-logo {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .footer-logo span { color: var(--cyan); }
+  .footer-tagline {
+    font-size: 12px;
+    color: var(--gray-md);
+    margin-bottom: 20px;
+  }
+  .contact-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    text-decoration: none;
+    transition: opacity .15s;
+  }
+  .contact-btn:hover { opacity: .85; }
+  .contact-btn.wa { background: #25D366; color: #fff; }
+  .contact-btn.ig { background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color: #fff; }
+  .contact-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .footer-copy {
+    margin-top: 24px;
+    font-size: 11px;
+    color: #334155;
+  }
+
+  @media (max-width: 480px) {
+    main { padding: 24px 12px 40px; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .card { padding: 14px; }
+    .card-price { font-size: 22px; }
+    .trow { grid-template-columns: 1fr auto; }
+    .trow-note { display: none; }
+  }
+  @media (max-width: 360px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">Chihuahua, Chih. · Lavado a domicilio</div>
+  <h1>Go<span>Wash</span> Cuu</h1>
+  <p>Selecciona tu tipo de vehículo para ver los precios</p>
+</header>
+
+<main>
+  <p class="tabs-label">¿Qué tipo de vehículo tienes?</p>
+  <div class="tabs" role="tablist">
+    <button class="tab active" onclick="setVehicle(this,'compacto')" role="tab" aria-selected="true">Compacto</button>
+    <button class="tab" onclick="setVehicle(this,'sedan')" role="tab">Sedán</button>
+    <button class="tab" onclick="setVehicle(this,'suv')" role="tab">SUV</button>
+    <button class="tab" onclick="setVehicle(this,'pickup')" role="tab">SUV Grande / Pickup</button>
+    <button class="tab" onclick="setVehicle(this,'patrulla')" role="tab">Patrulla</button>
+  </div>
+
+  <div class="grid" id="cards-grid"></div>
+
+  <div class="note-strip">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+    Radio de 5 km sin costo de traslado. Después: $10 por km adicional.
+  </div>
+
+  <p class="section-hdr">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    Cargos adicionales
+  </p>
+  <div class="table-card">
+    <div class="trow">
+      <span class="trow-name">Suciedad extrema (lodo, mascotas, arena)</span>
+      <span class="trow-note">Se evalúa antes del servicio</span>
+      <span class="trow-price">+$50–$150</span>
+    </div>
+    <div class="trow">
+      <span class="trow-name">Lavado de motor (servicio individual)</span>
+      <span class="trow-note">Incluido en Detallado Premium</span>
+      <span class="trow-price">$400</span>
+    </div>
+    <div class="trow">
+      <span class="trow-name">Pulido de faros (el par)</span>
+      <span class="trow-note">Elimina amarillamiento</span>
+      <span class="trow-price">$300–$500</span>
+    </div>
+    <div class="trow">
+      <span class="trow-name">Traslado fuera de radio</span>
+      <span class="trow-note">Por km adicional</span>
+      <span class="trow-price">$10 / km</span>
+    </div>
+  </div>
+
+  <p class="section-hdr">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    Descuentos y promociones
+  </p>
+  <div class="table-card">
+    <div class="disc-row">
+      <span class="disc-name">Promoción de apertura — Paquete Estándar</span>
+      <span class="disc-badge">10% off primer mes</span>
+    </div>
+    <div class="disc-row">
+      <span class="disc-name">Paquete familiar — 2 o más autos mismo domicilio</span>
+      <span class="disc-badge">10% sobre el total</span>
+    </div>
+    <div class="disc-row">
+      <span class="disc-name">Cliente recurrente — cada 2 semanas</span>
+      <span class="disc-badge">10% fijo</span>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-logo">Go<span>Wash</span> Cuu</div>
+  <p class="footer-tagline">Lavado de autos a domicilio · Chihuahua, Chih.</p>
+  <div class="contact-row">
+    <a class="contact-btn wa" href="https://wa.me/526143275216" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.168 1.58 5.948L.057 23.077a.75.75 0 0 0 .922.921l5.163-1.519A11.942 11.942 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.74 9.74 0 0 1-5.012-1.386l-.36-.214-3.724 1.097 1.056-3.645-.235-.374A9.735 9.735 0 0 1 2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75z"/></svg>
+      +52 614 327 5216
+    </a>
+    <a class="contact-btn ig" href="https://instagram.com/GoWashCuu" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+      @GoWashCuu
+    </a>
+  </div>
+  <p class="footer-copy">© 2025 GoWash Cuu · Chihuahua, Chih., México</p>
+</footer>
+
+<script>
+const prices = {
+  compacto: [150, 280, 1400, 3000],
+  sedan:    [180, 350, 1800, 3500],
+  suv:      [220, 450, 2200, 4500],
+  pickup:   [280, 550, 2800, 5500],
+  patrulla: [240, 470, 2140, 4675],
+};
+const pkgs = [
+  {
+    icon: '🚿',
+    name: 'Básico Express',
+    duration: '30–45 min',
+    includes: ['Lavado exterior completo', 'Rines y llantas (almorol)', 'Cristales exteriores'],
+    featured: false,
+  },
+  {
+    icon: '🚙',
+    name: 'Estándar Completo',
+    duration: '1.5–2 hrs',
+    includes: ['Todo lo del Básico', 'Aspirado profundo de interiores', 'Tablero y consola (protector UV)', 'Aromatizante premium'],
+    featured: true,
+  },
+  {
+    icon: '🧹',
+    name: 'Deep Clean',
+    duration: '4–6 hrs',
+    includes: ['Lavado de vestiduras (vapor)', 'Techo, cinturones y alfombras', 'Desinfección ductos de AC', 'Hidratación de plásticos y piel'],
+    featured: false,
+  },
+  {
+    icon: '💎',
+    name: 'Detallado Premium',
+    duration: 'Todo el día',
+    includes: ['Todo lo anterior', 'Lavado de motor', 'Claying (descontaminado)', 'Pulido de un paso', 'Encerado de alta gama'],
+    featured: false,
+  },
+];
+
+let current = 'compacto';
+
+function setVehicle(el, v) {
+  document.querySelectorAll('.tab').forEach(t => {
+    t.classList.remove('active');
+    t.setAttribute('aria-selected', 'false');
+  });
+  el.classList.add('active');
+  el.setAttribute('aria-selected', 'true');
+  current = v;
+  render();
+}
+
+function fmt(n) {
+  return '$' + n.toLocaleString('es-MX');
+}
+
+function render() {
+  const grid = document.getElementById('cards-grid');
+  const p = prices[current];
+  grid.innerHTML = pkgs.map((pkg, i) => `
+    <div class="card${pkg.featured ? ' featured' : ''}">
+      ${pkg.featured ? '<div class="pop-badge">Más popular</div>' : ''}
+      <div class="card-icon">${pkg.icon}</div>
+      <div class="card-name">${pkg.name}</div>
+      <div class="card-duration">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        ${pkg.duration}
+      </div>
+      <div class="card-price">${fmt(p[i])}<sub>MXN</sub></div>
+      <hr class="divider">
+      <ul class="includes">
+        ${pkg.includes.map(item => `<li>${item}</li>`).join('')}
+      </ul>
+      <a class="cta-btn" href="https://wa.me/526143275216?text=Hola!%20Quiero%20cotizar%20el%20paquete%20${encodeURIComponent(pkg.name)}" target="_blank" rel="noopener">
+        Agendar por WhatsApp
+      </a>
+    </div>
+  `).join('');
+}
+
+render();
+</script>
+</body>
+</html>
